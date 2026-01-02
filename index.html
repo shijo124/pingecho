@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PingEcho / Night Echo PoC</title>
+
+    <!-- Fonts (M3系) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500" rel="stylesheet" />
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <!-- Material Web (M3 components) -->
+    <!-- <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://unpkg.com/@material/web@latest/"
+      }
+    }
+    </script> -->
+</head>
+
+<body>
+    <!-- Top App Bar -->
+    <header class="topbar">
+        <div class="topbar__left">
+            <span class="brand-dot"></span>
+            <div class="topbar__titles">
+                <div class="topbar__title">PingEcho</div>
+            </div>
+        </div>
+
+        <div class="topbar__right">
+            <div class="status-pill" id="placeStatus">
+                <span class="material-symbols-outlined">radio</span>
+                <span>On-air待機席：3人</span>
+            </div>
+            <button class="icon-btn" id="helpBtn" aria-label="help">
+                <span class="material-symbols-outlined">info</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main 3 columns -->
+    <main class="layout">
+        <!-- Left: Read Pings -->
+        <section class="col col--left" aria-label="read pings">
+            <div class="col__header">
+                <div class="col__title">
+                    <span class="material-symbols-outlined">bookmark</span>
+                    Ping
+                </div>
+            </div>
+
+            <div class="panel" id="readPingList" role="list"></div>
+        </section>
+
+        <!-- Center: Stage -->
+        <section class="col col--center" aria-label="stage">
+            <div class="stage-head">
+                <div class="stage-head__left">
+                    <div class="stage-title">
+                        <span class="material-symbols-outlined">campaign</span>
+                        生放送ログ
+                    </div>
+                </div>
+            </div>
+
+            <div class="stage panel panel--stage" id="stageLog" aria-live="polite"></div>
+
+            <!-- Bottom input bar (M3) -->
+            <div class="composer">
+                <div class="composer__tabs" role="tablist" aria-label="composer tabs">
+                    <button class="seg-btn seg-btn--active" id="tabPing" role="tab" aria-selected="true">
+                        <span class="material-symbols-outlined">edit</span> Ping
+                    </button>
+                    <button class="seg-btn" id="tabEcho" role="tab" aria-selected="false">
+                        <span class="material-symbols-outlined">chat_bubble</span> Echo
+                    </button>
+                </div>
+
+                <div class="composer__row">
+                    <label class="field">
+                        <span class="field__label" id="composerLabel">Ping（お便り）</span>
+                        <input id="composerInput" class="field__input" type="text" maxlength="120"
+                            placeholder="軽くひとこと。今日をしまう言葉。" />
+                    </label>
+
+                    <button class="btn btn--primary" id="sendBtn">
+                        <span class="material-symbols-outlined">send</span>
+                        送る
+                    </button>
+                </div>
+
+                <div class="composer__meta">
+                    <div class="meta-right" id="charCount">0 / 120</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right: Echo stream -->
+        <section class="col col--right" aria-label="echo stream">
+            <div class="col__header">
+                <div class="col__title">
+                    <span class="material-symbols-outlined">forum</span>
+                    Echo
+                </div>
+            </div>
+
+            <div class="panel panel--echo" id="echoStream" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <!-- Simple modal (help) -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+    <div class="modal" id="helpModal" hidden role="dialog" aria-modal="true" aria-label="help">
+        <div class="modal__title">Night Echo の掟</div>
+        <ul class="modal__list">
+            <li>Pingは放置しない（必ず読まれる）</li>
+            <li>Echoは拾う（でも流れは崩さない）</li>
+            <li>いじるが刺さない（晒し・嘲笑はしない）</li>
+            <li>終演がある（余韻で閉じる）</li>
+        </ul>
+        <div class="modal__actions">
+            <button class="btn" id="closeModalBtn">閉じる</button>
+        </div>
+    </div>
+
+    <script type="module" src="./assets/js/script.js"></script>
+</body>
+
+</html>
